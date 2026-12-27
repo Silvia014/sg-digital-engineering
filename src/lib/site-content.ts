@@ -350,7 +350,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
     },
     footer: {
       tagline: "Digital engineering for ideas with somewhere to go.",
-      domainLabel: "Intended domain",
+      domainLabel: "Custom domain coming soon",
       privacy: "Privacy-conscious by default · No tracking scripts",
       backToTop: "Back to top",
     },
@@ -556,7 +556,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
     },
     footer: {
       tagline: "Ingeniería digital para ideas que quieren llegar más lejos.",
-      domainLabel: "Dominio previsto",
+      domainLabel: "Dominio próximamente",
       privacy: "Privacidad desde el diseño · Sin scripts de seguimiento",
       backToTop: "Volver arriba",
     },
