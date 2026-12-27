@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { getContactDeliveryStatus, sendContactInquiry } from "@/lib/contact.functions";
 import { Check, Clipboard, Mail, Pencil, ShieldCheck } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -14,7 +15,14 @@ type ContactSectionProps = {
 type FieldErrors = Partial<Record<keyof ContactFormValues, string>>;
 
 export function ContactSection({ prefill }: ContactSectionProps) {
-  const { copy } = useLanguage();
+  const { copy, language } = useLanguage();
+  const [deliveryEnabled, setDeliveryEnabled] = useState(false);
+  const [sendState, setSendState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [website, setWebsite] = useState("");
+
+  useEffect(() => {
+    getContactDeliveryStatus().then(({ enabled }) => setDeliveryEnabled(enabled)).catch(() => setDeliveryEnabled(false));
+  }, []);
   const [form, setForm] = useState<ContactFormValues>({
     name: "",
     email: "",
@@ -41,9 +49,10 @@ export function ContactSection({ prefill }: ContactSectionProps) {
     });
     setPreparedText("");
     setCopyState("idle");
+    setSendState("idle");
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const result = contactSchema.safeParse(form);
 
@@ -74,6 +83,14 @@ export function ContactSection({ prefill }: ContactSectionProps) {
     ].join("\n");
     setPreparedText(text);
     setCopyState("idle");
+    if (!deliveryEnabled) return;
+    setSendState("sending");
+    try {
+      const response = await sendContactInquiry({ data: { ...data, website } });
+      setSendState(response.sent ? "sent" : "error");
+    } catch {
+      setSendState("error");
+    }
   };
 
   const handleCopy = async () => {
@@ -97,7 +114,7 @@ export function ContactSection({ prefill }: ContactSectionProps) {
           <p className="mt-6 max-w-md text-base leading-7 text-muted-foreground">{copy.contact.description}</p>
           <div className="mt-8 flex max-w-md gap-3 rounded-2xl border border-primary/25 bg-primary/5 p-4 text-sm leading-6 text-muted-foreground">
             <Mail className="mt-1 h-4 w-4 shrink-0 text-primary" />
-            <p>{copy.contact.backendNotice}</p>
+            <p>{deliveryEnabled ? (language === "es" ? "Tu consulta se enviará de forma segura por correo electrónico." : "Your enquiry will be sent securely by email.") : copy.contact.backendNotice}</p>
           </div>
           <p className="mt-6 flex max-w-md items-start gap-2 text-xs leading-5 text-muted-foreground">
             <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
@@ -131,8 +148,9 @@ export function ContactSection({ prefill }: ContactSectionProps) {
               <Textarea id="contact-message" name="message" rows={6} value={form.message} onChange={(event) => updateField("message", event.target.value)} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "contact-message-error" : undefined} className="min-h-36 resize-y rounded-xl border-border bg-background/60 px-4 py-3 text-sm leading-6" />
               {errors.message && <p id="contact-message-error" className="mt-2 text-xs text-destructive">{errors.message}</p>}
             </div>
-            <Button type="submit" size="lg" className="w-full rounded-full px-5">
-              {copy.contact.prepare}
+            <div className="absolute -left-[9999px]" aria-hidden="true"><label htmlFor="contact-website">Leave empty</label><input id="contact-website" type="text" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(event) => setWebsite(event.target.value)} /></div>
+            <Button type="submit" size="lg" disabled={sendState === "sending"} className="w-full rounded-full px-5">
+              {sendState === "sending" ? (language === "es" ? "Enviando…" : "Sending…") : deliveryEnabled ? (language === "es" ? "Enviar consulta" : "Send enquiry") : copy.contact.prepare}
               <Clipboard />
             </Button>
           </form>
@@ -142,8 +160,8 @@ export function ContactSection({ prefill }: ContactSectionProps) {
               <div className="flex items-start gap-3">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <div>
-                  <h3 className="text-sm font-semibold text-foreground">{copy.contact.readyTitle}</h3>
-                  <p className="mt-2 text-xs leading-5 text-muted-foreground">{copy.contact.readyDescription}</p>
+                  <h3 className="text-sm font-semibold text-foreground">{sendState === "sent" ? (language === "es" ? "Consulta enviada" : "Enquiry sent") : copy.contact.readyTitle}</h3>
+                  <p className="mt-2 text-xs leading-5 text-muted-foreground">{sendState === "sent" ? (language === "es" ? "Gracias. Hemos recibido tu consulta." : "Thank you. Your enquiry has been sent.") : sendState === "error" ? (language === "es" ? "No hemos podido enviar tu consulta. Copia el texto para conservarlo." : "Delivery failed. Copy your enquiry so it is not lost.") : copy.contact.readyDescription}</p>
                 </div>
               </div>
               <pre className="mt-5 max-h-64 overflow-auto whitespace-pre-wrap rounded-xl border border-border/70 bg-background/60 p-4 font-body text-xs leading-5 text-foreground">{preparedText}</pre>
