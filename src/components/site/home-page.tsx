@@ -211,7 +211,7 @@ function SiteFooter() {
         </div>
         <div className="flex flex-col gap-3 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>{copy.footer.tagline}</p>
-          <p><span className="text-foreground/70">{copy.footer.domainLabel}:</span> sgdigitalengineering.com</p>
+          <p>{copy.footer.domainLabel}</p>
         </div>
         <p className="text-[0.65rem] text-muted-foreground/80">{copy.footer.privacy}</p>
       </div>
