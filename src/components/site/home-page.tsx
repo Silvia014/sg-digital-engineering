@@ -16,7 +16,6 @@ import {
 } from "lucide-react";
 
 import { caseStudyIds, serviceDefinitions, type ServiceIcon } from "@/lib/site-content";
-import { servicePriceLabel } from "@/lib/quote";
 import { useLanguage } from "./language-provider";
 import { OrbitalHero } from "./orbital-hero";
 import { QuoteEstimator } from "./quote-estimator";
@@ -64,10 +63,7 @@ function ServicesSection() {
                 </div>
                 <h3 className="mt-7 font-display text-3xl tracking-[-0.035em] text-foreground">{serviceCopy.title}</h3>
                 <p className="mt-3 min-h-12 text-sm leading-6 text-muted-foreground">{serviceCopy.description}</p>
-                <div className="mt-7 flex items-center justify-between border-t border-border/70 pt-4">
-                  <span className="text-sm font-semibold text-primary">{servicePriceLabel(service, copy.services)}</span>
-                  <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
-                </div>
+
               </article>
             );
           })}
@@ -76,6 +72,13 @@ function ServicesSection() {
     </section>
   );
 }
+
+const caseLinks: Record<string, { label: string; url: string }[]> = {
+  brasaland: [{ label: "Website", url: "https://brasaland.site" }, { label: "ERP", url: "https://erp.brasaland.site/login" }],
+  veneno: [{ label: "Website", url: "https://venenotattoothegallery.com" }],
+  threeDesign: [{ label: "Website", url: "https://www.3designagency.es" }, { label: "Login", url: "https://www.3designagency.es/login" }],
+  hospitality: [{ label: "Aibo Solutions", url: "https://aibosolutions.com" }],
+};
 
 function WorkSection() {
   const { copy } = useLanguage();
@@ -110,6 +113,11 @@ function WorkSection() {
                   <span className="mr-2 text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{copy.work.scopeLabel}</span>
                   {item.tags.map((tag) => (
                     <span key={tag} className="rounded-full border border-border bg-background/50 px-3 py-1 text-[0.65rem] text-muted-foreground">{tag}</span>
+                  ))}
+                </div>
+                <div className="mt-5 flex flex-wrap gap-3">
+                  {caseLinks[id].map((link) => (
+                    <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="rounded-full border border-primary/40 px-4 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary/10">{link.label} ↗</a>
                   ))}
                 </div>
               </article>

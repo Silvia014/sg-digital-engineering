@@ -10,13 +10,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Independent digital engineering by Silvia Guerra: websites, ecommerce, tailored apps, AI, automation, integrations and analytics with transparent indicative pricing.",
+          "Independent digital engineering by Silvia Guerra: websites, ecommerce, tailored apps, AI, automation, integrations and analytics with personalised project proposals.",
       },
       { property: "og:title", content: "SG Digital Engineering — Websites, products & AI" },
       {
         property: "og:description",
         content:
-          "Digital experiences shaped around business goals, thoughtful design and precise technology. Explore services, selected work and indicative pricing.",
+          "Digital experiences shaped around business goals, thoughtful design and precise technology. Explore services, selected work and tailored solutions.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://sgdigitalengineering.com/" },
