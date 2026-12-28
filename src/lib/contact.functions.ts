@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { contactRouting } from "./contact-routing.server";
 import { z } from "zod";
 import { contactSchema } from "./contact-schema";
 
@@ -6,15 +7,8 @@ const inquirySchema = contactSchema.extend({
   website: z.string().max(200).optional(),
 });
 
-function getSender() {
-  if (process.env["RESEND_TEST_MODE"] === "true") {
-    return process.env["VERCEL_ENV"] === "production" ? undefined : "onboarding@resend.dev";
-  }
-  return process.env["CONTACT_EMAIL_FROM"];
-}
-
 export const getContactDeliveryStatus = createServerFn({ method: "GET" }).handler(async () => ({
-  enabled: Boolean(process.env["RESEND_API_KEY"] && process.env["CONTACT_EMAIL_TO"] && getSender()),
+  enabled: Boolean(process.env["RESEND_API_KEY"] && contactRouting(process.env)),
 }));
 
 export const sendContactInquiry = createServerFn({ method: "POST" })
@@ -23,9 +17,8 @@ export const sendContactInquiry = createServerFn({ method: "POST" })
     // Bots filling the hidden honeypot receive a silent acknowledgement.
     if (data.website) return { sent: true };
     const apiKey = process.env["RESEND_API_KEY"];
-    const recipient = process.env["CONTACT_EMAIL_TO"];
-    const sender = getSender();
-    if (!apiKey || !recipient || !sender) return { sent: false };
+    const routing = contactRouting(process.env);
+    if (!apiKey || !routing) return { sent: false };
     const content = [
       "SG Digital Engineering — new project enquiry",
       "",
@@ -43,8 +36,7 @@ export const sendContactInquiry = createServerFn({ method: "POST" })
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: sender,
-          to: [recipient],
+          ...routing,
           reply_to: data.email,
           subject: "New SG Digital Engineering project enquiry",
           text: content,
