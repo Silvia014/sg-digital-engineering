@@ -1,0 +1,10 @@
+# SG Digital Engineering
+
+> Independent digital engineering services in English and Spanish. The studio builds websites, ecommerce stores and custom web applications, connects business systems through APIs and automates workflows with AI. It also offers web analytics, data analysis and revenue management.
+
+## Services and projects
+
+- [Services](https://sgdigitalengineering.com/#services) describes the six areas of work.
+- [Portfolio](https://sgdigitalengineering.com/#work) covers the Brasaland restaurant website and ERP, Veneno Tattoo The Gallery, 3Design Agency and hotel systems integrations.
+- [Personalised proposals](https://sgdigitalengineering.com/#estimator) lets visitors select services for a project enquiry.
+- [Contact](https://sgdigitalengineering.com/#contact) provides the enquiry form and privacy information.

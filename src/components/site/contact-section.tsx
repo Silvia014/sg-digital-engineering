@@ -5,7 +5,7 @@ import { Check, Clipboard, Mail, Pencil, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { contactSchema, type ContactFormValues } from "@/lib/contact-schema";
+import type { ContactFormValues } from "@/lib/contact-schema";
 import { useLanguage } from "./language-provider";
 
 type ContactSectionProps = {
@@ -54,6 +54,7 @@ export function ContactSection({ prefill }: ContactSectionProps) {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const { contactSchema } = await import("@/lib/contact-schema");
     const result = contactSchema.safeParse(form);
 
     if (!result.success) {

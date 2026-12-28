@@ -335,3 +335,23 @@
     transform: none !important;
   }
 }
+/* Keep the hero artwork, without continuous compositing on touchscreens. */
+.orbital-hero.offscreen * {
+  animation-play-state: paused;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .orbital-stage * {
+    animation: none;
+    will-change: auto;
+  }
+  .orbital-parallax {
+    transform: none;
+  }
+  .orbital-stage::before, .orbital-aura {
+    filter: none;
+  }
+  .orbital-core {
+    backdrop-filter: none;
+  }
+}

@@ -25,9 +25,16 @@ export function OrbitalHero() {
     if (!scene) return;
 
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (motionQuery.matches) return;
+    if (motionQuery.matches || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
     let frame = 0;
+    let visible = true;
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = Boolean(entry?.isIntersecting);
+      scene.classList.toggle("offscreen", !visible);
+      if (visible) onScroll();
+    });
+    observer.observe(scene);
 
     const updateScroll = () => {
       frame = 0;
@@ -37,7 +44,7 @@ export function OrbitalHero() {
     };
 
     const onScroll = () => {
-      if (frame === 0) frame = window.requestAnimationFrame(updateScroll);
+      if (visible && frame === 0) frame = window.requestAnimationFrame(updateScroll);
     };
 
     const onPointerMove = (event: PointerEvent) => {
@@ -59,6 +66,7 @@ export function OrbitalHero() {
     updateScroll();
 
     return () => {
+      observer.disconnect();
       scene.removeEventListener("pointermove", onPointerMove);
       scene.removeEventListener("pointerleave", resetPointer);
       window.removeEventListener("scroll", onScroll);
