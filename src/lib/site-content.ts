@@ -1,47 +1,17 @@
 export type Language = "en" | "es";
 
-export type ServiceId =
-  | "websites"
-  | "ecommerce"
-  | "apps"
-  | "ai"
-  | "automation"
-  | "apis"
-  | "analytics"
-  | "hospitality"
-  | "maintenance";
+export const serviceDefinitions = [
+  { id: "websites", icon: "globe" },
+  { id: "ecommerce", icon: "commerce" },
+  { id: "apps", icon: "apps" },
+  { id: "automation", icon: "automation" },
+  { id: "analytics", icon: "analytics" },
+  { id: "revenue", icon: "revenue" },
+] as const;
 
-export type ServiceIcon =
-  | "globe"
-  | "commerce"
-  | "apps"
-  | "ai"
-  | "automation"
-  | "apis"
-  | "analytics"
-  | "hospitality"
-  | "maintenance";
-
-export type ServicePriceKind = "from" | "monthly" | "custom";
-
-export type ServiceDefinition = {
-  id: ServiceId;
-  price: number;
-  priceKind: ServicePriceKind;
-  icon: ServiceIcon;
-};
-
-export const serviceDefinitions: ServiceDefinition[] = [
-  { id: "websites", price: 450, priceKind: "from", icon: "globe" },
-  { id: "ecommerce", price: 850, priceKind: "from", icon: "commerce" },
-  { id: "apps", price: 1200, priceKind: "from", icon: "apps" },
-  { id: "ai", price: 750, priceKind: "from", icon: "ai" },
-  { id: "automation", price: 350, priceKind: "from", icon: "automation" },
-  { id: "apis", price: 400, priceKind: "from", icon: "apis" },
-  { id: "analytics", price: 350, priceKind: "from", icon: "analytics" },
-  { id: "hospitality", price: 0, priceKind: "custom", icon: "hospitality" },
-  { id: "maintenance", price: 59, priceKind: "monthly", icon: "maintenance" },
-];
+export type ServiceDefinition = (typeof serviceDefinitions)[number];
+export type ServiceId = ServiceDefinition["id"];
+export type ServiceIcon = ServiceDefinition["icon"];
 
 export type CaseStudyId = "brasaland" | "veneno" | "threeDesign" | "hospitality";
 
@@ -73,9 +43,6 @@ export type SiteCopy = {
     eyebrow: string;
     title: string;
     description: string;
-    from: string;
-    month: string;
-    custom: string;
     items: Record<ServiceId, { title: string; description: string }>;
   };
   estimator: {
@@ -83,18 +50,9 @@ export type SiteCopy = {
     title: string;
     description: string;
     selectHint: string;
-    selected: string;
-    startingTotal: string;
-    monthly: string;
-    customNote: string;
-    empty: string;
     clear: string;
     useEstimate: string;
-    disclaimer: string;
     messageIntro: string;
-    messageTotal: string;
-    messageMonthly: string;
-    messageCustom: string;
   };
   work: {
     eyebrow: string;
@@ -110,7 +68,6 @@ export type SiteCopy = {
     eyebrow: string;
     title: string;
     description: string;
-    founderRole: string;
     training: string;
     principles: { title: string; description: string }[];
   };
@@ -142,8 +99,8 @@ export type SiteCopy = {
   };
   footer: {
     tagline: string;
-    domainLabel: string;
     privacy: string;
+    paragraphs: string[];
     backToTop: string;
   };
 };
@@ -161,7 +118,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
       close: "Close navigation",
     },
     hero: {
-      eyebrow: "Independent digital engineering · Silvia Guerra",
+      eyebrow: "Independent digital engineering",
       title: "Websites, products & AI",
       titleAccent: "engineered for what’s next.",
       description:
@@ -177,9 +134,6 @@ export const siteCopy: Record<Language, SiteCopy> = {
       title: "A focused toolkit for digital momentum.",
       description:
         "From a sharp first website to connected products and intelligent operations, each engagement is shaped around the problem that actually needs solving.",
-      from: "From",
-      month: "month",
-      custom: "Custom scope",
       items: {
         websites: {
           title: "Websites",
@@ -193,29 +147,17 @@ export const siteCopy: Record<Language, SiteCopy> = {
           title: "Tailored apps",
           description: "Focused web applications built around your workflows, users and business logic.",
         },
-        ai: {
-          title: "AI experiences",
-          description: "Practical AI features and prototypes with a defined role, not technology for its own sake.",
-        },
         automation: {
-          title: "Automation",
-          description: "Connected processes that reduce repetitive work and keep the right information moving.",
-        },
-        apis: {
-          title: "API integrations",
-          description: "Reliable connections between the tools, platforms and data your business depends on.",
+          title: "Automation, AI & API integrations",
+          description: "I connect your tools through APIs and use AI to sort enquiries, extract data and automate repetitive tasks.",
         },
         analytics: {
-          title: "Analytics",
-          description: "Useful measurement and data views that turn activity into better decisions.",
+          title: "Web analytics",
+          description: "See how visitors find your site, which pages they use and where they leave a purchase or booking unfinished.",
         },
-        hospitality: {
-          title: "Hospitality",
-          description: "PMS, operational tooling and data analytics shaped around hospitality teams.",
-        },
-        maintenance: {
-          title: "Maintenance",
-          description: "Ongoing care and technical support tailored to your digital foundation.",
+        revenue: {
+          title: "Data analysis & revenue management",
+          description: "I analyse demand, booking pace and channel profitability to guide pricing and availability decisions.",
         },
       },
     },
@@ -225,63 +167,52 @@ export const siteCopy: Record<Language, SiteCopy> = {
       description:
         "Choose the services you need and share the context. Every proposal is personalised to your objectives and requirements.",
       selectHint: "Select one or more services",
-      selected: "Selected services",
-      startingTotal: "Indicative starting total",
-      monthly: "Monthly care",
-      customNote: "Hospitality is scoped individually and is not included in the numeric total.",
-      empty: "Select a service to see an indicative starting point.",
       clear: "Clear selection",
       useEstimate: "Request a personalised proposal",
-      disclaimer:
-        "No published rates or automatic estimates: I will review your project requirements and prepare a tailored proposal.",
       messageIntro: "Hello, I would like to request a personalised proposal for these services:",
-      messageTotal: "Indicative starting total",
-      messageMonthly: "Monthly maintenance",
-      messageCustom: "Custom hospitality scope included",
     },
     work: {
       eyebrow: "Selected work",
       title: "Different contexts. Same care for the details.",
       description:
-        "A selection of project scopes across hospitality, culture and commerce. These are scope summaries, not invented performance claims.",
+        "Explore the websites, applications and operational tools I built for restaurants, creative businesses and hotels.",
       scopeLabel: "Scope overview",
       items: {
         brasaland: {
           title: "Brasaland",
-          category: "Restaurant management · Full stack",
+          category: "Restaurant chain · Web application & ERP",
           description:
-            "A full-stack restaurant management concept covering the operational workflows that sit behind a hospitality business.",
-          tags: ["Full stack", "Operations", "Web application"],
+            "The team ran its restaurants by hand in Excel and had no online presence. I built a website where guests can join the loyalty club, order online and book a table. Applicants can apply through Work with us. I also built a full ERP that keeps data consistent across locations.",
+          tags: ["Web application", "Loyalty club", "Online orders", "Reservations", "Recruitment", "ERP"],
         },
         veneno: {
-          title: "Veneno Tattoo Gallery",
-          category: "SEO · Performance",
+          title: "Veneno Tattoo The Gallery",
+          category: "Website · Search marketing & ecommerce",
           description:
-            "An SEO and performance-focused digital foundation for a tattoo gallery, where discovery and a fast experience matter.",
-          tags: ["Technical SEO", "Performance", "Creative portfolio"],
+            "I built the gallery’s website and online shop, with a fast portfolio that lets visitors explore the artists’ work. I handled technical SEO and ran paid search campaigns through Google Ads.",
+          tags: ["Web application", "Creative portfolio", "Performance", "Technical SEO", "SEM", "Google Ads", "Ecommerce"],
         },
         threeDesign: {
           title: "3Design Agency",
-          category: "Ecommerce · Integration",
+          category: "Website development · Brand experience",
           description:
-            "An ecommerce integration scope for a design agency, connecting a polished brand experience with the mechanics of selling.",
-          tags: ["Ecommerce", "Integration", "Brand experience"],
+            "I built the agency’s website, added ecommerce features and connected external services through APIs. I also worked on SEO and carried the same brand identity across the website and social media.",
+          tags: ["Web application", "SEO", "Ecommerce", "API integrations", "Social media"],
         },
         hospitality: {
           title: "Hospitality systems",
-          category: "PMS · Data analytics",
+          category: "Hotel operations · Distribution & revenue",
           description:
-            "Custom hospitality work spanning PMS workflows and data analytics, shaped around the realities of daily operations.",
-          tags: ["PMS", "Data analytics", "Custom systems"],
+            "I work with hotel teams to connect their PMS, channel manager and central reservation system (CRS). I use business intelligence and rate shopper data to compare demand, rates and distribution across channels.",
+          tags: ["PMS", "Channel manager", "Business intelligence", "CRS", "CMS", "CRM", "Marketing tools", "Rate shopper", "Data analytics", "Custom systems"],
         },
       },
     },
     about: {
-      eyebrow: "The founder",
+      eyebrow: "About SG",
       title: "Business awareness. Technical curiosity. One point of view.",
       description:
-        "Silvia Guerra founded SG Digital Engineering at the intersection of business and technology. Her background in both worlds informs a practical approach: understand the goal, make the system clear, and build only what adds value.",
-      founderRole: "Founder · SG Digital Engineering",
+        "I start by learning how your team works. Together we identify where information gets lost, which tasks take too long and what a better system should do.",
       training: "AI engineering training near completion",
       principles: [
         {
@@ -339,7 +270,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
       copied: "Copied to clipboard",
       copyFailed: "Copy was unavailable. Select the text manually.",
       clear: "Edit inquiry",
-      privacy: "No analytics, advertising pixels or tracking cookies are used in this preview.",
+      privacy: "How we handle your data",
       inquiryIntro: "New project inquiry for SG Digital Engineering",
       errors: {
         nameLength: "Please enter a name between 2 and 100 characters.",
@@ -350,8 +281,14 @@ export const siteCopy: Record<Language, SiteCopy> = {
     },
     footer: {
       tagline: "Digital engineering for ideas with somewhere to go.",
-      domainLabel: "Custom domain coming soon",
-      privacy: "Privacy-conscious by default · No tracking scripts",
+      privacy: "Privacy notice",
+      paragraphs: [
+        "SG Digital Engineering uses your name, email and message to answer your enquiry and prepare a proposal at your request. These details are required for the form. Your company or project name is optional. Please leave out sensitive information.",
+        "When you select Prepare inquiry, the draft stays in this tab. Copying it places the text on your clipboard. When Send enquiry is available, submitting the form sends your details through our hosting provider and Resend to our inbox. The website has no enquiry database.",
+        "We process proposal requests to take steps before entering a contract at your request. For general questions, our legitimate interest is to respond to correspondence. We keep correspondence while handling the request and as needed to meet legal obligations or resolve claims.",
+        "Your language choice stays in this browser until you clear site data. The site does not set advertising cookies. The hosting provider may process IP addresses and request logs for security. External websites apply their own privacy policies.",
+        "You can request access, correction, erasure, restriction or portability of your data and object to processing where applicable. Reply to our correspondence or use the contact form when delivery is enabled. You can also lodge a complaint with Spain’s data protection authority (AEPD).",
+      ],
       backToTop: "Back to top",
     },
   },
@@ -367,7 +304,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
       close: "Cerrar navegación",
     },
     hero: {
-      eyebrow: "Ingeniería digital independiente · Silvia Guerra",
+      eyebrow: "Ingeniería digital independiente",
       title: "Websites, productos e IA",
       titleAccent: "desarrollados para lo que viene.",
       description:
@@ -383,9 +320,6 @@ export const siteCopy: Record<Language, SiteCopy> = {
       title: "Un conjunto de herramientas para avanzar.",
       description:
         "Desde una primera web con carácter hasta productos conectados y operaciones inteligentes, cada proyecto se adapta al problema que realmente hay que resolver.",
-      from: "Desde",
-      month: "mes",
-      custom: "Alcance a medida",
       items: {
         websites: {
           title: "Websites",
@@ -399,29 +333,17 @@ export const siteCopy: Record<Language, SiteCopy> = {
           title: "Apps a medida",
           description: "Aplicaciones web centradas en tus procesos, tus usuarios y la lógica de tu negocio.",
         },
-        ai: {
-          title: "Experiencias con IA",
-          description: "Funciones y prototipos de IA con un propósito concreto, no tecnología por la tecnología.",
-        },
         automation: {
-          title: "Automatización",
-          description: "Procesos conectados que reducen el trabajo repetitivo y hacen llegar la información adecuada.",
-        },
-        apis: {
-          title: "Integraciones API",
-          description: "Conexiones fiables entre las herramientas, plataformas y datos de los que depende tu negocio.",
+          title: "Automatización, IA e integraciones API",
+          description: "Conecto tus herramientas mediante APIs y uso IA para clasificar solicitudes, extraer datos y automatizar tareas repetitivas.",
         },
         analytics: {
-          title: "Analítica",
-          description: "Mediciones y visualizaciones útiles para convertir la actividad en mejores decisiones.",
+          title: "Analítica web",
+          description: "Mido cómo llegan los visitantes, qué páginas consultan y en qué paso abandonan una compra o una reserva.",
         },
-        hospitality: {
-          title: "Hospitality",
-          description: "PMS, herramientas operativas y analítica de datos adaptadas a los equipos de hospitality.",
-        },
-        maintenance: {
-          title: "Mantenimiento",
-          description: "Mantenimiento y soporte técnico adaptados a tu proyecto digital.",
+        revenue: {
+          title: "Análisis de datos y revenue management",
+          description: "Analizo la demanda, el ritmo de reservas y la rentabilidad por canal para orientar las decisiones de precio y disponibilidad.",
         },
       },
     },
@@ -431,63 +353,52 @@ export const siteCopy: Record<Language, SiteCopy> = {
       description:
         "Selecciona los servicios que necesitas y cuéntame tu proyecto. Cada propuesta se adapta a tus objetivos y requisitos.",
       selectHint: "Selecciona uno o varios servicios",
-      selected: "Servicios seleccionados",
-      startingTotal: "Total de partida orientativo",
-      monthly: "Mantenimiento mensual",
-      customNote: "Hospitality se define individualmente y no se incluye en el total numérico.",
-      empty: "Selecciona un servicio para ver un punto de partida orientativo.",
       clear: "Borrar selección",
       useEstimate: "Solicitar propuesta personalizada",
-      disclaimer:
-        "Es un punto de partida orientativo, no un presupuesto vinculante. El precio final depende del alcance, el contenido, las integraciones y los requisitos técnicos.",
-      messageIntro: "Hola Silvia, me gustaría hablar sobre un proyecto con este alcance orientativo:",
-      messageTotal: "Total de partida orientativo",
-      messageMonthly: "Mantenimiento mensual",
-      messageCustom: "Incluye alcance de hospitality a medida",
+      messageIntro: "Hola, me gustaría solicitar una propuesta personalizada para estos servicios:",
     },
     work: {
       eyebrow: "Proyectos seleccionados",
       title: "Contextos distintos. El mismo cuidado por los detalles.",
       description:
-        "Una selección de alcances de proyecto en hospitality, cultura y comercio. Son resúmenes de alcance, no métricas de rendimiento inventadas.",
+        "Descubre las webs, aplicaciones y herramientas de gestión que desarrollé para restaurantes, negocios creativos y hoteles.",
       scopeLabel: "Resumen del alcance",
       items: {
         brasaland: {
           title: "Brasaland",
-          category: "Gestión de restaurante · Full stack",
+          category: "Cadena de restaurantes · Aplicación web y ERP",
           description:
-            "Un concepto full stack de gestión de restaurante que cubre los procesos operativos detrás de un negocio de hospitality.",
-          tags: ["Full stack", "Operaciones", "Aplicación web"],
+            "El equipo gestionaba los restaurantes a mano con Excel y carecía de presencia digital. Desarrollé una web con club de fidelización, pedidos en línea, reservas de mesa y una sección Trabaja con nosotros. También creé un ERP completo que mantiene los datos coherentes entre locales.",
+          tags: ["Aplicación web", "Club de fidelización", "Pedidos online", "Reservas", "Empleo", "ERP"],
         },
         veneno: {
-          title: "Veneno Tattoo Gallery",
-          category: "SEO · Rendimiento",
+          title: "Veneno Tattoo The Gallery",
+          category: "Desarrollo web · Marketing en buscadores y ecommerce",
           description:
-            "Una base digital centrada en SEO y rendimiento para una galería de tatuajes, donde el descubrimiento y la velocidad importan.",
-          tags: ["SEO técnico", "Rendimiento", "Portfolio creativo"],
+            "Creé la web y la tienda online de la galería con un portfolio de carga rápida para explorar el trabajo de los artistas. Me encargué del SEO técnico y de las campañas de búsqueda de pago en Google Ads.",
+          tags: ["Aplicación web", "Portfolio creativo", "Rendimiento", "SEO técnico", "SEM", "Google Ads", "Ecommerce"],
         },
         threeDesign: {
           title: "3Design Agency",
-          category: "Ecommerce · Integración",
+          category: "Desarrollo web · Experiencia de marca",
           description:
-            "Un alcance de integración ecommerce para una agencia de diseño, conectando una experiencia de marca cuidada con la mecánica de vender.",
-          tags: ["Ecommerce", "Integración", "Experiencia de marca"],
+            "Desarrollé la web de la agencia, incorporé funciones de comercio electrónico y conecté servicios externos mediante APIs. Trabajé el SEO y mantuve una identidad de marca coherente entre la web y las redes sociales.",
+          tags: ["Aplicación web", "SEO", "Ecommerce", "Integración de APIs", "Redes sociales"],
         },
         hospitality: {
-          title: "Sistemas de hospitality",
-          category: "PMS · Analítica de datos",
+          title: "Sistemas hoteleros",
+          category: "Operativa hotelera · Distribución e ingresos",
           description:
-            "Trabajo a medida en hospitality que abarca procesos PMS y analítica de datos, adaptado a la realidad de las operaciones diarias.",
-          tags: ["PMS", "Analítica de datos", "Sistemas a medida"],
+            "Trabajo con equipos hoteleros para conectar el PMS, el channel manager y la central de reservas (CRS). Utilizo herramientas de inteligencia de negocio y datos del rate shopper para comparar demanda, tarifas y distribución por canal.",
+          tags: ["PMS", "Channel manager", "Business intelligence", "CRS", "CMS", "CRM", "Herramientas de marketing", "Rate shopper", "Analítica de datos", "Sistemas a medida"],
         },
       },
     },
     about: {
-      eyebrow: "La fundadora",
+      eyebrow: "Sobre SG",
       title: "Visión de negocio. Curiosidad técnica. Una mirada propia.",
       description:
-        "Silvia Guerra fundó SG Digital Engineering en la intersección entre negocio y tecnología. Su experiencia en ambos ámbitos inspira un enfoque práctico: entender el objetivo, hacer que el sistema sea claro y construir solo lo que aporta valor.",
-      founderRole: "Fundadora · SG Digital Engineering",
+        "Empiezo por conocer cómo trabaja tu equipo. Juntos identificamos dónde se pierde información, qué tareas llevan demasiado tiempo y qué debería resolver el nuevo sistema.",
       training: "Formación en ingeniería de IA próxima a finalizar",
       principles: [
         {
@@ -545,7 +456,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
       copied: "Copiado al portapapeles",
       copyFailed: "No se pudo copiar. Selecciona el texto manualmente.",
       clear: "Editar consulta",
-      privacy: "Esta vista previa no utiliza analítica, píxeles publicitarios ni cookies de seguimiento.",
+      privacy: "Cómo tratamos tus datos",
       inquiryIntro: "Nueva consulta de proyecto para SG Digital Engineering",
       errors: {
         nameLength: "Introduce un nombre de entre 2 y 100 caracteres.",
@@ -556,8 +467,14 @@ export const siteCopy: Record<Language, SiteCopy> = {
     },
     footer: {
       tagline: "Ingeniería digital para ideas que quieren llegar más lejos.",
-      domainLabel: "Dominio próximamente",
-      privacy: "Privacidad desde el diseño · Sin scripts de seguimiento",
+      privacy: "Política de privacidad",
+      paragraphs: [
+        "SG Digital Engineering utiliza tu nombre, correo y mensaje para responder a tu consulta y preparar la propuesta que solicites. Estos datos son obligatorios en el formulario. La empresa o el proyecto son opcionales. Evita incluir datos sensibles.",
+        "Al seleccionar Preparar consulta, el borrador permanece en esta pestaña. Si lo copias, pasa al portapapeles. Cuando está disponible Enviar consulta, el formulario envía tus datos a nuestro buzón a través del proveedor de alojamiento y Resend. La web no guarda las consultas en una base de datos.",
+        "La base jurídica para preparar una propuesta es la aplicación de medidas precontractuales a petición tuya. Para otras consultas, es nuestro interés legítimo en responder a los mensajes. Conservamos la correspondencia mientras atendemos la solicitud y el tiempo necesario para cumplir obligaciones legales o resolver reclamaciones.",
+        "Tu idioma se guarda en este navegador hasta que borres los datos del sitio. La web no instala cookies publicitarias. El proveedor de alojamiento puede tratar direcciones IP y registros de acceso por seguridad. Las páginas externas aplican sus propias políticas.",
+        "Puedes ejercer tus derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición cuando proceda. Responde a nuestros correos o utiliza el formulario cuando el envío esté habilitado. También puedes presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD).",
+      ],
       backToTop: "Volver arriba",
     },
   },

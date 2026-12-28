@@ -59,9 +59,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "SG Digital Engineering" },
       {
         name: "description",
-        content: "Independent digital engineering by Silvia Guerra: websites, products, AI and connected systems.",
+        content: "Independent digital engineering: websites, products, AI and connected systems.",
       },
-      { name: "author", content: "Silvia Guerra" },
       { property: "og:title", content: "SG Digital Engineering" },
       {
         property: "og:description",

@@ -118,7 +118,9 @@ export function ContactSection({ prefill }: ContactSectionProps) {
           </div>
           <p className="mt-6 flex max-w-md items-start gap-2 text-xs leading-5 text-muted-foreground">
             <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
-            {copy.contact.privacy}
+            <a href="#privacy" className="underline underline-offset-4" onClick={() => document.getElementById("privacy")?.setAttribute("open", "")}>
+              {copy.contact.privacy}
+            </a>
           </p>
         </div>
 
