@@ -1,33 +1,20 @@
 import { describe, expect, it } from "vitest";
+import { proposalMessage } from "@/lib/quote";
+import { serviceDefinitions, siteCopy } from "@/lib/site-content";
 
-import { calculateEstimate, formatEuro } from "@/lib/quote";
-
-describe("quote estimator", () => {
-  it("adds the published starting prices for selected one-off services", () => {
-    expect(calculateEstimate(["websites", "ecommerce"])).toEqual({
-      oneOff: 1300,
-      monthly: 0,
-      hasCustom: false,
-    });
+describe.each(["en", "es"] as const)("Personalised proposals (%s)", (language) => {
+  const copy = siteCopy[language];
+  it("uses the same six services for proposals and capabilities", () => {
+    expect(serviceDefinitions.map(({ id }) => id)).toEqual([
+      "websites", "ecommerce", "apps", "automation", "analytics", "revenue",
+    ]);
+    expect(Object.keys(copy.services.items)).toEqual(serviceDefinitions.map(({ id }) => id));
   });
 
-  it("keeps monthly maintenance separate from the one-off total", () => {
-    expect(calculateEstimate(["maintenance"])).toEqual({
-      oneOff: 0,
-      monthly: 59,
-      hasCustom: false,
-    });
-  });
-
-  it("does not turn custom hospitality work into a numeric price", () => {
-    expect(calculateEstimate(["hospitality"])).toEqual({
-      oneOff: 0,
-      monthly: 0,
-      hasCustom: true,
-    });
-  });
-
-  it("formats whole euro amounts without decimals", () => {
-    expect(formatEuro(1200)).toBe("€1,200");
+  it("includes only the selected services, once each, without estimates", () => {
+    expect(proposalMessage(copy, ["revenue", "automation", "automation"])).toBe(
+      [copy.estimator.messageIntro, "", "• " + copy.services.items.automation.title,
+        "• " + copy.services.items.revenue.title].join("\n"),
+    );
   });
 });

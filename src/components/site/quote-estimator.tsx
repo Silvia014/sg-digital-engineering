@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
+import { proposalMessage } from "@/lib/quote";
 import { Check, RotateCcw, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { serviceDefinitions, type ServiceId } from "@/lib/site-content";
@@ -8,13 +9,7 @@ export function QuoteEstimator({ onUseEstimate }: { onUseEstimate: (message: str
   const { copy } = useLanguage();
   const [selectedIds, setSelectedIds] = useState<ServiceId[]>([]);
   const selectedServices = serviceDefinitions.filter((service) => selectedIds.includes(service.id));
-  const message = useMemo(() => [
-    copy.estimator.messageIntro,
-    "",
-    ...selectedServices.map((service) => "• " + copy.services.items[service.id].title),
-    "",
-    copy.estimator.disclaimer,
-  ].join("\n"), [copy, selectedServices]);
+  const message = proposalMessage(copy, selectedIds);
   const toggle = (id: ServiceId) => setSelectedIds(current => current.includes(id) ? current.filter(x => x !== id) : [...current, id]);
   return (
     <section id="estimator" className="relative scroll-mt-24 py-24 sm:py-32">
@@ -25,7 +20,6 @@ export function QuoteEstimator({ onUseEstimate }: { onUseEstimate: (message: str
               <p className="eyebrow flex items-center gap-2"><SlidersHorizontal className="h-3.5 w-3.5" />{copy.estimator.eyebrow}</p>
               <h2 className="mt-5 font-display text-4xl leading-tight text-foreground sm:text-5xl">{copy.estimator.title}</h2>
               <p className="mt-5 text-sm leading-7 text-muted-foreground">{copy.estimator.description}</p>
-              <p className="mt-8 rounded-2xl border border-primary/25 bg-primary/5 p-5 text-sm text-foreground">{copy.estimator.disclaimer}</p>
             </div>
             <div className="p-7 sm:p-10 lg:p-12">
               <div className="flex items-center justify-between gap-4">

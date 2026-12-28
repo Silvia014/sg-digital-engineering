@@ -10,7 +10,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Independent digital engineering by Silvia Guerra: websites, ecommerce, tailored apps, AI, automation, integrations and analytics with personalised project proposals.",
+          "Independent digital engineering: websites, ecommerce, tailored apps, AI, automation, integrations and analytics with personalised project proposals.",
       },
       { property: "og:title", content: "SG Digital Engineering — Websites, products & AI" },
       {
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:title", content: "SG Digital Engineering — Websites, products & AI" },
       {
         name: "twitter:description",
-        content: "Independent digital engineering by Silvia Guerra, from websites and ecommerce to AI and connected systems.",
+        content: "Independent digital engineering, from websites and ecommerce to AI and connected systems.",
       },
     ],
   }),

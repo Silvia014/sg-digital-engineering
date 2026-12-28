@@ -2,20 +2,17 @@ import { useState } from "react";
 import {
   ArrowUpRight,
   BarChart3,
-  BrainCircuit,
-  Cable,
   Check,
   Globe2,
-  Hotel,
   ShoppingBag,
   Smartphone,
   Sparkles,
-  Wrench,
+  TrendingUp,
   Workflow,
   type LucideIcon,
 } from "lucide-react";
 
-import { caseStudyIds, serviceDefinitions, type ServiceIcon } from "@/lib/site-content";
+import { caseStudyIds, serviceDefinitions, type CaseStudyId, type ServiceIcon } from "@/lib/site-content";
 import { useLanguage } from "./language-provider";
 import { OrbitalHero } from "./orbital-hero";
 import { QuoteEstimator } from "./quote-estimator";
@@ -26,12 +23,9 @@ const serviceIcons: Record<ServiceIcon, LucideIcon> = {
   globe: Globe2,
   commerce: ShoppingBag,
   apps: Smartphone,
-  ai: BrainCircuit,
   automation: Workflow,
-  apis: Cable,
   analytics: BarChart3,
-  hospitality: Hotel,
-  maintenance: Wrench,
+  revenue: TrendingUp,
 };
 
 function ServicesSection() {
@@ -73,7 +67,7 @@ function ServicesSection() {
   );
 }
 
-const caseLinks: Record<string, { label: string; url: string }[]> = {
+const caseLinks: Record<CaseStudyId, { label: string; url: string }[]> = {
   brasaland: [{ label: "Website", url: "https://brasaland.site" }, { label: "ERP", url: "https://erp.brasaland.site/login" }],
   veneno: [{ label: "Website", url: "https://venenotattoothegallery.com" }],
   threeDesign: [{ label: "Website", url: "https://www.3designagency.es" }, { label: "Login", url: "https://www.3designagency.es/login" }],
@@ -140,8 +134,7 @@ function AboutSection() {
             <div className="absolute -bottom-16 -right-16 h-56 w-56 rounded-full border border-primary/20" aria-hidden="true" />
             <div className="absolute -bottom-8 -right-8 h-40 w-40 rounded-full border border-primary/15" aria-hidden="true" />
             <div className="relative flex h-24 w-24 items-center justify-center rounded-full border border-primary/50 bg-background font-display text-4xl italic text-primary shadow-[0_0_60px_-20px_var(--primary)]">SG</div>
-            <p className="relative mt-10 font-display text-4xl italic tracking-[-0.04em] text-foreground">Silvia Guerra</p>
-            <p className="relative mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">{copy.about.founderRole}</p>
+            <p className="relative mt-10 font-display text-4xl italic tracking-[-0.04em] text-foreground">SG Digital Engineering</p>
             <div className="relative mt-8 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-2 text-xs text-primary">
               <Sparkles className="h-3.5 w-3.5" />
               {copy.about.training}
@@ -211,9 +204,14 @@ function SiteFooter() {
         </div>
         <div className="flex flex-col gap-3 border-t border-border/60 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>{copy.footer.tagline}</p>
-          <p>{copy.footer.domainLabel}</p>
         </div>
-        <p className="text-[0.65rem] text-muted-foreground/80">{copy.footer.privacy}</p>
+        <details id="privacy" className="scroll-mt-24 text-sm text-muted-foreground">
+          <summary className="cursor-pointer font-semibold text-foreground hover:text-primary">{copy.footer.privacy}</summary>
+          <div className="mt-4 max-w-3xl space-y-4 leading-6">
+            {copy.footer.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            <a className="inline-block underline" href="https://www.aepd.es/">Agencia Española de Protección de Datos</a>
+          </div>
+        </details>
       </div>
     </footer>
   );
