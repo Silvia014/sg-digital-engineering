@@ -68,6 +68,8 @@ function ServicesSection() {
 }
 
 const caseLinks: Record<CaseStudyId, { label: string; url: string }[]> = {
+  twilio: [],
+  priceChecker: [],
   brasaland: [{ label: "Website", url: "https://brasaland.site" }, { label: "ERP", url: "https://erp.brasaland.site/login" }],
   veneno: [{ label: "Website", url: "https://venenotattoothegallery.com" }],
   threeDesign: [{ label: "Website", url: "https://www.3designagency.es" }, { label: "Login", url: "https://www.3designagency.es/login" }],
@@ -89,7 +91,7 @@ function WorkSection() {
           {caseStudyIds.map((id, index) => {
             const item = copy.work.items[id];
             return (
-              <article key={id} className={`group rounded-3xl border border-border bg-card p-6 transition duration-500 hover:border-primary/45 sm:p-8 ${index === 0 || index === 3 ? "lg:col-span-2" : ""}`}>
+              <article key={id} className={`group rounded-3xl border border-border bg-card p-6 transition duration-500 hover:border-primary/45 sm:p-8 ${id === "brasaland" || id === "hospitality" ? "lg:col-span-2" : ""}`}>
                 <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
                   <div className="max-w-xl">
                     <p className="text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-primary">{item.category}</p>
@@ -109,11 +111,13 @@ function WorkSection() {
                     <span key={tag} className="rounded-full border border-border bg-background/50 px-3 py-1 text-[0.65rem] text-muted-foreground">{tag}</span>
                   ))}
                 </div>
-                <div className="mt-5 flex flex-wrap gap-3">
-                  {caseLinks[id].map((link) => (
-                    <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="rounded-full border border-primary/40 px-4 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary/10">{link.label} ↗</a>
-                  ))}
-                </div>
+                {caseLinks[id].length > 0 && (
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    {caseLinks[id].map((link) => (
+                      <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="rounded-full border border-primary/40 px-4 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary/10">{link.label} ↗</a>
+                    ))}
+                  </div>
+                )}
               </article>
             );
           })}

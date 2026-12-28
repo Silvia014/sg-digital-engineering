@@ -13,9 +13,11 @@ export type ServiceDefinition = (typeof serviceDefinitions)[number];
 export type ServiceId = ServiceDefinition["id"];
 export type ServiceIcon = ServiceDefinition["icon"];
 
-export type CaseStudyId = "brasaland" | "veneno" | "threeDesign" | "hospitality";
+export const caseStudyIds = [
+  "brasaland", "veneno", "threeDesign", "hospitality", "twilio", "priceChecker",
+] as const;
 
-export const caseStudyIds: CaseStudyId[] = ["brasaland", "veneno", "threeDesign", "hospitality"];
+export type CaseStudyId = (typeof caseStudyIds)[number];
 
 export type SiteCopy = {
   languageLabel: string;
@@ -175,9 +177,23 @@ export const siteCopy: Record<Language, SiteCopy> = {
       eyebrow: "Selected work",
       title: "Different contexts. Same care for the details.",
       description:
-        "Explore the websites, applications and operational tools I built for restaurants, creative businesses and hotels.",
+        "From restaurant reservations to automated calls and price comparisons, these projects show how I build software around everyday tasks.",
       scopeLabel: "Scope overview",
       items: {
+        twilio: {
+          title: "Twilio Call Connect",
+          category: "Voice · Call automation",
+          description:
+            "I built an app that uses Twilio to dial the recipient first. Once they answer, the app rings the caller’s phone and connects the two calls. The caller skips the wait while the other phone rings.",
+          tags: ["Twilio", "Outbound calls", "Call bridging"],
+        },
+        priceChecker: {
+          title: "Price Checker",
+          category: "Shopping · Workflow automation",
+          description:
+            "I built a price comparison app with n8n. I enter a product once, and the app searches across a wide range of websites, compares the offers and sends me the lowest price it finds.",
+          tags: ["n8n", "Product search", "Price comparison"],
+        },
         brasaland: {
           title: "Brasaland",
           category: "Restaurant chain · Web application & ERP",
@@ -361,9 +377,23 @@ export const siteCopy: Record<Language, SiteCopy> = {
       eyebrow: "Proyectos seleccionados",
       title: "Contextos distintos. El mismo cuidado por los detalles.",
       description:
-        "Descubre las webs, aplicaciones y herramientas de gestión que desarrollé para restaurantes, negocios creativos y hoteles.",
+        "Desde las reservas de mesa hasta las llamadas automáticas y la comparación de precios, estos proyectos muestran cómo desarrollo aplicaciones para resolver tareas cotidianas.",
       scopeLabel: "Resumen del alcance",
       items: {
+        twilio: {
+          title: "Twilio Call Connect",
+          category: "Voz · Automatización de llamadas",
+          description:
+            "Desarrollé una aplicación con Twilio que llama primero al destinatario. Cuando contesta, la aplicación hace sonar el teléfono de quien inició la llamada y conecta a ambos. Así, quien llama se ahorra la espera mientras suena el otro teléfono.",
+          tags: ["Twilio", "Llamadas salientes", "Conexión de llamadas"],
+        },
+        priceChecker: {
+          title: "Price Checker",
+          category: "Compras · Automatización de procesos",
+          description:
+            "Creé un comparador de precios con n8n. Introduzco el producto una sola vez y la aplicación busca en numerosas webs, compara las ofertas y me envía el precio más bajo que encuentra.",
+          tags: ["n8n", "Búsqueda de productos", "Comparación de precios"],
+        },
         brasaland: {
           title: "Brasaland",
           category: "Cadena de restaurantes · Aplicación web y ERP",
