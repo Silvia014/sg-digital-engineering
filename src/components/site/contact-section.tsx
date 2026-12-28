@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { getContactDeliveryStatus, sendContactInquiry } from "@/lib/contact.functions";
-import { Check, Clipboard, Mail, Pencil, ShieldCheck } from "lucide-react";
+import { Check, Clipboard, Mail, MessageCircle, Pencil, Phone, ShieldCheck } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -16,6 +16,7 @@ type FieldErrors = Partial<Record<keyof ContactFormValues, string>>;
 
 export function ContactSection({ prefill }: ContactSectionProps) {
   const { copy, language } = useLanguage();
+  const contactLink = "flex min-h-11 items-center gap-3 rounded-md text-sm font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary sm:text-base";
   const [deliveryEnabled, setDeliveryEnabled] = useState(false);
   const [sendState, setSendState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [website, setWebsite] = useState("");
@@ -112,6 +113,23 @@ export function ContactSection({ prefill }: ContactSectionProps) {
             {copy.contact.title}
           </h2>
           <p className="mt-6 max-w-md text-base leading-7 text-muted-foreground">{copy.contact.description}</p>
+          <section aria-labelledby="direct-contact" className="mt-8 max-w-md rounded-3xl border border-border bg-card p-5 sm:p-6">
+            <h3 id="direct-contact" className="font-display text-2xl tracking-tight">{copy.nav.contact}</h3>
+            <address className="mt-3 divide-y divide-border/60 not-italic">
+              <a className={contactLink} href="mailto:info@sgdigitalengineering.com">
+                <Mail aria-hidden="true" className="size-4 shrink-0 text-primary" />
+                <span className="[overflow-wrap:anywhere]">info@sgdigitalengineering.com</span>
+              </a>
+              <a className={contactLink} href="tel:+34606064795">
+                <Phone aria-hidden="true" className="size-4 shrink-0 text-primary" />
+                +34 606 064 795
+              </a>
+              <a className={contactLink} href="https://wa.me/34606064795" target="_blank" rel="noopener noreferrer">
+                <MessageCircle aria-hidden="true" className="size-4 shrink-0 text-primary" />
+                {language === "es" ? "También disponible por WhatsApp" : "Also available on WhatsApp"}
+              </a>
+            </address>
+          </section>
           <div className="mt-8 flex max-w-md gap-3 rounded-2xl border border-primary/25 bg-primary/5 p-4 text-sm leading-6 text-muted-foreground">
             <Mail className="mt-1 h-4 w-4 shrink-0 text-primary" />
             <p>{deliveryEnabled ? (language === "es" ? "Tu consulta se enviará de forma segura por correo electrónico." : "Your enquiry will be sent securely by email.") : copy.contact.backendNotice}</p>
