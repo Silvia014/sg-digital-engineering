@@ -203,7 +203,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
           title: "Hospitality systems",
           category: "Hotel operations · Distribution & revenue",
           description:
-            "I work with hotel teams to connect their PMS, channel manager and central reservation system (CRS). I use business intelligence and rate shopper data to compare demand, rates and distribution across channels.",
+            "I work with hotel teams to connect their PMS to the tools they use every day, including channel managers, central reservation systems (CRS), CRM platforms and marketing tools. I use business intelligence and rate shopper data to compare demand, rates and distribution across channels.",
           tags: ["PMS", "Channel manager", "Business intelligence", "CRS", "CMS", "CRM", "Marketing tools", "Rate shopper", "Data analytics", "Custom systems"],
         },
       },
@@ -389,7 +389,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
           title: "Sistemas hoteleros",
           category: "Operativa hotelera · Distribución e ingresos",
           description:
-            "Trabajo con equipos hoteleros para conectar el PMS, el channel manager y la central de reservas (CRS). Utilizo herramientas de inteligencia de negocio y datos del rate shopper para comparar demanda, tarifas y distribución por canal.",
+            "Trabajo con equipos hoteleros para conectar su PMS con las herramientas que utilizan a diario, como channel managers, centrales de reservas (CRS), plataformas de CRM y soluciones de marketing. Utilizo herramientas de inteligencia de negocio y datos del rate shopper para comparar demanda, tarifas y distribución por canal.",
           tags: ["PMS", "Channel manager", "Business intelligence", "CRS", "CMS", "CRM", "Herramientas de marketing", "Rate shopper", "Analítica de datos", "Sistemas a medida"],
         },
       },
