@@ -82,22 +82,11 @@ export type SiteCopy = {
     eyebrow: string;
     title: string;
     description: string;
-    backendNotice: string;
-    name: string;
-    email: string;
-    company: string;
-    message: string;
-    optional: string;
-    prepare: string;
-    readyTitle: string;
-    readyDescription: string;
-    copy: string;
-    copied: string;
-    copyFailed: string;
-    clear: string;
+    whatsappTitle: string;
+    whatsappDescription: string;
+    whatsappAction: string;
+    whatsappMessage: string;
     privacy: string;
-    inquiryIntro: string;
-    errors: Record<"nameLength" | "emailInvalid" | "companyLength" | "messageLength", string>;
   };
   footer: {
     tagline: string;
@@ -271,39 +260,21 @@ export const siteCopy: Record<Language, SiteCopy> = {
       title: "Have a useful idea? Let’s give it a shape.",
       description:
         "Tell me what you are building, improving or trying to connect. A few honest details are enough to start.",
-      backendNotice:
-        "Preview mode: inquiry delivery is not configured. This form prepares your message locally; it does not send or store anything.",
-      name: "Name",
-      email: "Email",
-      company: "Company or project",
-      message: "Tell me about the project",
-      optional: "Optional",
-      prepare: "Prepare inquiry",
-      readyTitle: "Inquiry prepared — not sent",
-      readyDescription:
-        "Your message is ready to copy. Nothing has been sent or stored; connect a secure form backend before launch to enable delivery.",
-      copy: "Copy inquiry",
-      copied: "Copied to clipboard",
-      copyFailed: "Copy was unavailable. Select the text manually.",
-      clear: "Edit inquiry",
+      whatsappTitle: "Let’s talk on WhatsApp.",
+      whatsappDescription: "Tell me about your project directly. WhatsApp opens with a message you can edit and send when you’re ready.",
+      whatsappAction: "Send enquiry via WhatsApp",
+      whatsappMessage: "Hi SG Digital Engineering! I’d like to discuss a project.",
       privacy: "How we handle your data",
-      inquiryIntro: "New project inquiry for SG Digital Engineering",
-      errors: {
-        nameLength: "Please enter a name between 2 and 100 characters.",
-        emailInvalid: "Please enter a valid email address.",
-        companyLength: "Please keep this under 120 characters.",
-        messageLength: "Please share between 20 and 2,000 characters.",
-      },
     },
     footer: {
       tagline: "Digital engineering for ideas with somewhere to go.",
       privacy: "Privacy notice",
       paragraphs: [
-        "SG Digital Engineering uses your name, email and message to answer your enquiry and prepare a proposal at your request. These details are required for the form. Your company or project name is optional. Please leave out sensitive information.",
-        "When you select Prepare inquiry, the draft stays in this tab. Copying it places the text on your clipboard. When Send enquiry is available, submitting the form sends your details through our hosting provider and Resend to our business inbox and a private Gmail backup inbox. The website has no enquiry database.",
+        "SG Digital Engineering uses the contact details and message you choose to share to answer your enquiry and prepare a proposal at your request. Please leave out sensitive information.",
+        "The WhatsApp link opens an editable draft in WhatsApp; nothing is sent until you send it there. WhatsApp applies its own privacy policy. You can also contact us by email or phone. The website has no enquiry database.",
         "We process proposal requests to take steps before entering a contract at your request. For general questions, our legitimate interest is to respond to correspondence. We keep correspondence while handling the request and as needed to meet legal obligations or resolve claims.",
         "Your language choice stays in this browser until you clear site data. The site does not set advertising cookies. The hosting provider may process IP addresses and request logs for security. External websites apply their own privacy policies.",
-        "You can request access, correction, erasure, restriction or portability of your data and object to processing where applicable. Reply to our correspondence or use the contact form when delivery is enabled. You can also lodge a complaint with Spain’s data protection authority (AEPD).",
+        "You can request access, correction, erasure, restriction or portability of your data and object to processing where applicable. Reply to our correspondence or email info@sgdigitalengineering.com. You can also lodge a complaint with Spain’s data protection authority (AEPD).",
       ],
       backToTop: "Back to top",
     },
@@ -471,39 +442,21 @@ export const siteCopy: Record<Language, SiteCopy> = {
       title: "¿Tienes una idea útil? Demosle forma.",
       description:
         "Cuéntame qué estás construyendo, mejorando o intentando conectar. Unos pocos detalles honestos son suficientes para empezar.",
-      backendNotice:
-        "Modo vista previa: el envío de consultas no está configurado. Este formulario prepara tu mensaje localmente; no envía ni guarda nada.",
-      name: "Nombre",
-      email: "Email",
-      company: "Empresa o proyecto",
-      message: "Cuéntame el proyecto",
-      optional: "Opcional",
-      prepare: "Preparar consulta",
-      readyTitle: "Consulta preparada — no enviada",
-      readyDescription:
-        "Tu mensaje está listo para copiar. No se ha enviado ni guardado nada; conecta un backend de formularios seguro antes del lanzamiento para habilitar el envío.",
-      copy: "Copiar consulta",
-      copied: "Copiado al portapapeles",
-      copyFailed: "No se pudo copiar. Selecciona el texto manualmente.",
-      clear: "Editar consulta",
+      whatsappTitle: "Hablemos por WhatsApp.",
+      whatsappDescription: "Cuéntame tu proyecto directamente. WhatsApp se abrirá con un mensaje que podrás editar y enviar cuando quieras.",
+      whatsappAction: "Enviar consulta por WhatsApp",
+      whatsappMessage: "¡Hola, SG Digital Engineering! Me gustaría hablar sobre un proyecto.",
       privacy: "Cómo tratamos tus datos",
-      inquiryIntro: "Nueva consulta de proyecto para SG Digital Engineering",
-      errors: {
-        nameLength: "Introduce un nombre de entre 2 y 100 caracteres.",
-        emailInvalid: "Introduce una dirección de email válida.",
-        companyLength: "Este campo debe tener menos de 120 caracteres.",
-        messageLength: "Comparte entre 20 y 2.000 caracteres.",
-      },
     },
     footer: {
       tagline: "Ingeniería digital para ideas que quieren llegar más lejos.",
       privacy: "Política de privacidad",
       paragraphs: [
-        "SG Digital Engineering utiliza tu nombre, correo y mensaje para responder a tu consulta y preparar la propuesta que solicites. Estos datos son obligatorios en el formulario. La empresa o el proyecto son opcionales. Evita incluir datos sensibles.",
-        "Al seleccionar Preparar consulta, el borrador permanece en esta pestaña. Si lo copias, pasa al portapapeles. Cuando está disponible Enviar consulta, el formulario envía tus datos a nuestro buzón profesional y a un buzón privado de respaldo de Gmail a través del proveedor de alojamiento y Resend. La web no guarda las consultas en una base de datos.",
+        "SG Digital Engineering utiliza los datos de contacto y el mensaje que decidas compartir para responder a tu consulta y preparar la propuesta que solicites. Evita incluir datos sensibles.",
+        "El enlace de WhatsApp abre un borrador editable en WhatsApp; no se envía nada hasta que tú lo envíes allí. WhatsApp aplica su propia política de privacidad. También puedes contactarnos por correo o teléfono. La web no guarda las consultas en una base de datos.",
         "La base jurídica para preparar una propuesta es la aplicación de medidas precontractuales a petición tuya. Para otras consultas, es nuestro interés legítimo en responder a los mensajes. Conservamos la correspondencia mientras atendemos la solicitud y el tiempo necesario para cumplir obligaciones legales o resolver reclamaciones.",
         "Tu idioma se guarda en este navegador hasta que borres los datos del sitio. La web no instala cookies publicitarias. El proveedor de alojamiento puede tratar direcciones IP y registros de acceso por seguridad. Las páginas externas aplican sus propias políticas.",
-        "Puedes ejercer tus derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición cuando proceda. Responde a nuestros correos o utiliza el formulario cuando el envío esté habilitado. También puedes presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD).",
+        "Puedes ejercer tus derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición cuando proceda. Responde a nuestros correos o escribe a info@sgdigitalengineering.com. También puedes presentar una reclamación ante la Agencia Española de Protección de Datos (AEPD).",
       ],
       backToTop: "Volver arriba",
     },

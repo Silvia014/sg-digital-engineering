@@ -31,4 +31,4 @@ use the editor.
 
 ## Project architecture
 - Keep the marketing site as a single TanStack Start route with section anchors; shared bilingual copy lives in `src/lib/site-content.ts` so every visible section uses the same language state.
-- Keep quote arithmetic in `src/lib/quote.ts` and contact validation in `src/lib/contact-schema.ts`; these pure modules are portable and covered by tests.
+- Keep proposal construction in `src/lib/quote.ts`; this pure module is portable and covered by tests.
